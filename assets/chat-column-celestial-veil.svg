@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" preserveAspectRatio="none">
+  <defs>
+    <!-- Horizontal feather mask for reading column so left/right edges dissolve seamlessly -->
+    <linearGradient id="colHorizFade" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="7%" stop-color="#FFFFFF" stop-opacity="0.92"/>
+      <stop offset="14%" stop-color="#FFFFFF" stop-opacity="1"/>
+      <stop offset="86%" stop-color="#FFFFFF" stop-opacity="1"/>
+      <stop offset="93%" stop-color="#FFFFFF" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <!-- Vertical fade: protects top 0-56% where top-left sakura branch ink lines reach into reading column -->
+    <linearGradient id="topWashiVeil" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FAF6EB" stop-opacity="0.80"/>
+      <stop offset="32%" stop-color="#FAF6EB" stop-opacity="0.76"/>
+      <stop offset="48%" stop-color="#FAF6EB" stop-opacity="0.46"/>
+      <stop offset="62%" stop-color="#FAF6EB" stop-opacity="0.14"/>
+      <stop offset="74%" stop-color="#FAF6EB" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#FAF6EB" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="readingColMask">
+      <rect x="0" y="0" width="1000" height="1000" fill="url(#colHorizFade)"/>
+    </mask>
+
+    <!-- Bottom breathing celestial silk mist hugging composer -->
+    <radialGradient id="bottomSilkSakura" cx="56%" cy="94%" r="48%" fx="60%" fy="92%">
+      <stop offset="0%" stop-color="#F5C4D4" stop-opacity="0.34"/>
+      <stop offset="48%" stop-color="#D7CCE9" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#FAF6EB" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="bottomSilkGold" cx="82%" cy="90%" r="28%">
+      <stop offset="0%" stop-color="#E7C983" stop-opacity="0.28"/>
+      <stop offset="60%" stop-color="#F2D7A0" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#FAF6EB" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="petalFill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF5F8"/>
+      <stop offset="100%" stop-color="#F5B8CB"/>
+    </linearGradient>
+  </defs>
+
+  <style>
+    .silk-breathe {
+      animation: silkBreathe 9s ease-in-out infinite;
+      transform-origin: 50% 94%;
+    }
+    .petal-a { animation: driftA 21s linear infinite; }
+    .petal-b { animation: driftB 26s linear infinite; animation-delay: -9s; }
+    .petal-c { animation: driftC 19s linear infinite; animation-delay: -13s; }
+    .glint-a { animation: glintPulse 6.5s ease-in-out infinite; }
+    .glint-b { animation: glintPulse 8.2s ease-in-out infinite; animation-delay: -3.4s; }
+
+    @keyframes silkBreathe {
+      0%, 100% { opacity: 0.72; }
+      50% { opacity: 1.0; }
+    }
+    @keyframes driftA {
+      0% { transform: translate(680px, -24px) rotate(12deg); opacity: 0; }
+      10% { opacity: 0.62; }
+      85% { opacity: 0.48; }
+      100% { transform: translate(180px, 760px) rotate(175deg); opacity: 0; }
+    }
+    @keyframes driftB {
+      0% { transform: translate(860px, 120px) rotate(-18deg); opacity: 0; }
+      12% { opacity: 0.55; }
+      85% { opacity: 0.42; }
+      100% { transform: translate(420px, 840px) rotate(130deg); opacity: 0; }
+    }
+    @keyframes driftC {
+      0% { transform: translate(260px, -20px) rotate(24deg); opacity: 0; }
+      12% { opacity: 0.48; }
+      82% { opacity: 0.36; }
+      100% { transform: translate(40px, 680px) rotate(150deg); opacity: 0; }
+    }
+    @keyframes glintPulse {
+      0%, 100% { opacity: 0.22; }
+      50% { opacity: 0.78; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .silk-breathe, .petal-a, .petal-b, .petal-c, .glint-a, .glint-b {
+        animation: none !important;
+      }
+      .petal-a, .petal-b, .petal-c { opacity: 0; }
+      .silk-breathe { opacity: 0.82; }
+      .glint-a, .glint-b { opacity: 0.45; }
+    }
+  </style>
+
+  <!-- 1. Adaptive top reading-column washi veil (eliminates top sakura line clutter behind prose) -->
+  <rect x="0" y="0" width="1000" height="760" fill="url(#topWashiVeil)" mask="url(#readingColMask)"/>
+
+  <!-- 2. Bottom breathing celestial silk aura hugging composer -->
+  <g class="silk-breathe" mask="url(#readingColMask)">
+    <rect x="0" y="720" width="1000" height="280" fill="url(#bottomSilkSakura)"/>
+    <rect x="0" y="740" width="1000" height="260" fill="url(#bottomSilkGold)"/>
+  </g>
+
+  <!-- 3. Aspect-ratio-safe nested SVG for crisp unstretched sakura petals and golden glints -->
+  <svg x="0" y="0" width="1000" height="1000" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMax meet">
+    <!-- Subtle drifting ukiyo-e sakura petals -->
+    <g class="petal-a">
+      <path d="M0,-9 C5,-8 9,-2 7,5 C5,10 1,11 0,8 C-1,11 -5,10 -7,5 C-9,-2 -5,-8 0,-9 Z"
+            fill="url(#petalFill)" stroke="#7E5E5B" stroke-width="0.7" stroke-opacity="0.45"/>
+    </g>
+    <g class="petal-b">
+      <path d="M0,-7.5 C4,-6.5 7.5,-1.5 6,4 C4,8.5 1,9 0,6.5 C-1,9 -4,8.5 -6,4 C-7.5,-1.5 -4,-6.5 0,-7.5 Z"
+            fill="url(#petalFill)" stroke="#7E5E5B" stroke-width="0.65" stroke-opacity="0.42"/>
+    </g>
+    <g class="petal-c">
+      <path d="M0,-6.5 C3.5,-5.5 6.5,-1 5,3.5 C3.5,7 0.8,7.5 0,5.5 C-0.8,7.5 -3.5,7 -5,3.5 C-6.5,-1 -3.5,-5.5 0,-6.5 Z"
+            fill="url(#petalFill)" stroke="#7E5E5B" stroke-width="0.6" stroke-opacity="0.38"/>
+    </g>
+
+    <!-- Delicate golden celestial dust glints near lower margins -->
+    <g class="glint-a" transform="translate(882, 864)">
+      <path d="M0,-7 Q0.9,-0.9 7,0 Q0.9,0.9 0,7 Q-0.9,0.9 -7,0 Q-0.9,-0.9 0,-7 Z" fill="#C9A04F"/>
+    </g>
+    <g class="glint-b" transform="translate(124, 886)">
+      <path d="M0,-5.5 Q0.7,-0.7 5.5,0 Q0.7,0.7 0,5.5 Q-0.7,0.7 -5.5,0 Q-0.7,-0.7 0,-5.5 Z" fill="#C9A04F"/>
+    </g>
+  </svg>
+</svg>

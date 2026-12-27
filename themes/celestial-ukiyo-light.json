@@ -1,0 +1,62 @@
+{
+  "id": "celestial-ukiyo-light",
+  "label": "樱之诗·天球浮世樱",
+  "mode": "light",
+  "seeds": {
+    "background": "#FAF6EB",
+    "foreground": "#261F1E",
+    "primary": "#A82D49",
+    "primaryForeground": "#FCF9F5",
+    "codeForeground": "#2C4B7A",
+    "sidebar": "#F5F0E3",
+    "card": "#FCF9F2DC",
+    "homeGlow": "#C9A35822",
+    "border": "#B8935233",
+    "cardBorder": "#B8935259",
+    "link": "#2B5085",
+    "success": "#2E6B53",
+    "warning": "#966218",
+    "error": "#B22E48",
+    "sidebarStrong": "#EAE2D0",
+    "cardStrong": "#FFFDF8",
+    "borderStrong": "#9F7B3B78",
+    "cardBorderStrong": "#9F7B3B92"
+  },
+  "syntax": {
+    "comment": "#6E635A",
+    "punctuation": "#5B524C",
+    "property": "#34527A",
+    "deleted": "#B22E48",
+    "inserted": "#2E6B53",
+    "tag": "#A82D49",
+    "constant": "#2B5085",
+    "number": "#2A6952",
+    "string": "#8F5E18",
+    "attrName": "#7C4563",
+    "builtin": "#354F86",
+    "operator": "#5F554E",
+    "variable": "#7E3B63",
+    "attrValue": "#8F5E18",
+    "keyword": "#A82D49",
+    "function": "#2B5085",
+    "className": "#215B70",
+    "regex": "#8C4726"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/home-celestial-ukiyo.webp",
+      "rendering": "auto",
+      "opacity": 1
+    },
+    "chat": {
+      "src": "assets/chat-celestial-ukiyo.webp",
+      "rendering": "auto",
+      "opacity": 0.98
+    },
+    "chatColumn": {
+      "src": "assets/chat-column-celestial-veil.svg",
+      "rendering": "auto",
+      "opacity": 1
+    }
+  }
+}

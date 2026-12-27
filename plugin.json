@@ -1,0 +1,15 @@
+{
+  "name": "sakura-no-uta-celestial-ukiyo",
+  "displayName": "樱之诗·天球浮世樱",
+  "version": "1.0.0",
+  "description": "《樱之诗》御樱禀主题 · 浅色和纸浮世绘 × 千年樱秋千背影 × 金燕无框流烟与自适应宣纸护眼层",
+  "author": {
+    "name": "Misakuraring",
+    "url": "https://github.com/Misakuraring"
+  },
+  "homepage": "https://github.com/Misakuraring/sakura-no-uta-celestial-ukiyo",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Misakuraring/sakura-no-uta-celestial-ukiyo.git"
+  }
+}
